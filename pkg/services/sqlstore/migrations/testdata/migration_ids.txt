@@ -346,6 +346,7 @@
 "Add user_unique_id to user_auth"
 "Add user_uid to user_auth"
 "Populate user_uid in user_auth from user table"
+"Add avatar_url to user_auth"
 "create server_lock table"
 "add index server_lock.operation_uid"
 "create user auth token table"
