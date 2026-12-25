@@ -17,11 +17,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v13.2.4-oidc.1 --repo soupglasses/grafana \
-            --pattern 'grafana-13.2.4-oidc.1-*' --pattern oidc-picture.patch \
+          gh release download v13.2.9-oidc.1 --repo soupglasses/grafana \
+            --pattern 'grafana-13.2.9-oidc.1-*' --pattern oidc-picture.patch \
             --pattern Dockerfile --pattern SHA256SUMS
           sha256sum --check SHA256SUMS
-          gzip --decompress --stdout grafana-13.2.4-oidc.1-linux-amd64.gz > grafana
+          gzip --decompress --stdout grafana-13.2.9-oidc.1-linux-amd64.gz > grafana
           chmod 0755 grafana
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
@@ -30,6 +30,6 @@ jobs:
           password: ${{ github.token }}
       - name: Publish image
         run: |
-          docker build --build-arg COMMIT_SHA=89c2ebbeac98fcc251b0766861cd77af425fdfbe \
-            --tag ghcr.io/soupglasses/grafana:13.2.4-oidc.1 .
-          docker push ghcr.io/soupglasses/grafana:13.2.4-oidc.1
+          docker build --build-arg COMMIT_SHA=d7ab161f5edd73827d8bb568c75789077d304f68 \
+            --tag ghcr.io/soupglasses/grafana:13.2.9-oidc.1 .
+          docker push ghcr.io/soupglasses/grafana:13.2.9-oidc.1
